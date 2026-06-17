@@ -1,0 +1,19 @@
+---
+const { offerDescription, faqs } = Astro.props;
+import FAQ from './FAQ.astro';
+---
+
+<section class="py-16 bg-light">
+  <div class="container mx-auto px-4 md:px-8">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6 text-center font-heading text-dark">What Is Paintless Dent Repair (PDR)?</h2>
+      <p class="text-lg text-dark/80 text-center mb-12">{offerDescription}</p>
+      
+      <div class="space-y-6">
+        {faqs.map((faq) => (
+          <FAQ question={faq.question} answer={faq.answer} />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

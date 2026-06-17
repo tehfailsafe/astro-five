@@ -1,0 +1,12 @@
+---
+const { text, link, primary = true } = Astro.props;
+---
+
+<a href={link} class={`
+  ${primary 
+    ? 'rounded-md bg-secondary px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-secondary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary transition-all duration-300' 
+    : 'text-sm font-semibold leading-6 text-gray-900 hover:text-secondary transition-all duration-300'}
+`}>
+  {text}
+  {!primary && <span aria-hidden="true">→</span>}
+</a>

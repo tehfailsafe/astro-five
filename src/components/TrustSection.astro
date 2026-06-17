@@ -1,0 +1,35 @@
+---
+const { empathyStatement, testimonials, trustBadges } = Astro.props;
+import Testimonial from './Testimonial.astro';
+import TrustBadge from './TrustBadge.astro';
+---
+
+<section class="py-16 bg-light">
+  <div class="container mx-auto px-4 md:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4 font-heading text-dark">What Our Clients Say</h2>
+      <p class="text-lg text-dark/80">{empathyStatement}</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+      {testimonials.map((testimonial) => (
+        <Testimonial 
+          name={testimonial.name} 
+          quote={testimonial.quote} 
+          image={testimonial.image} 
+        />
+      ))}
+    </div>
+    
+    {trustBadges && trustBadges.length > 0 && (
+      <div class="mt-16">
+        <h3 class="text-xl font-bold mb-6 text-center font-heading text-dark">Trusted By</h3>
+        <div class="flex flex-wrap justify-center items-center gap-8">
+          {trustBadges.map((badge) => (
+            <TrustBadge name={badge.name} image={badge.image} />
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>

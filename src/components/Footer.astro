@@ -1,0 +1,52 @@
+---
+const { companyName, address, hours, phone, links } = Astro.props;
+---
+
+<footer class="bg-primary text-white py-12">
+  <div class="container mx-auto px-4 md:px-8">
+    <div class="grid md:grid-cols-2 gap-8 mb-8">
+      <div>
+        <h3 class="text-xl font-bold mb-4 font-heading">{companyName}</h3>
+        <p class="mb-2">
+          <a href="https://goo.gl/maps/npkD9wydbMSN3pNo9" class="text-white/90 hover:text-white">
+            {address}
+          </a>
+        </p>
+        <p class="mb-2 text-white/90">{hours}</p>
+        <p>
+          <a href={`tel:${phone}`} class="text-white/90 hover:text-white">
+            {phone}
+          </a>
+        </p>
+        
+        <div class="mt-6">
+          <a href="https://www.bbb.org/us/tx/dallas/profile/hail-repair/dent-touch-0875-91038451#bbbseal" target="_blank" rel="noopener noreferrer">
+            <img 
+              src="https://seal-dallas.bbb.org/logo/ruhzbum/dent-touch-91038451.png" 
+              alt="Dent Touch LLC, Hail Repair, Dallas, TX" 
+              class="h-16"
+              loading="lazy"
+            />
+          </a>
+        </div>
+      </div>
+      
+      <div>
+        <h3 class="text-xl font-bold mb-4 font-heading">Quick Links</h3>
+        <ul class="grid grid-cols-2 gap-2">
+          {links.map((link) => (
+            <li>
+              <a href={link.url} class="text-white/90 hover:text-white">
+                {link.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    
+    <div class="border-t border-white/20 pt-6 text-center text-white/70 text-sm">
+      <p>Dent Touch, LLC. © {new Date().getFullYear()} All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>

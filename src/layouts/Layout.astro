@@ -1,33 +1,86 @@
 ---
-import CustomStyles from "../components/CustomStyles.astro";
 import "../styles/global.css";
+
+const {
+  title = "Dent Touch - Professional Auto Hail Repair & Paintless Dent Removal in Dallas-Fort Worth",
+  description = "Dent Touch provides professional paintless dent repair (PDR) services in Dallas-Fort Worth. Specializing in hail damage repair with $0 out of pocket cost and free pickup/delivery.",
+  image = "https://www.denttouch.com/wp-content/uploads/2020/04/img-car.png",
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="m-0 w-full h-full bg-gray-100">
+<html lang="en" class="scroll-smooth antialiased">
   <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B57GR215GT"
     ></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
+      // Type declaration for gtag
+      interface Window {
+        dataLayer: any[];
+        gtag: (...args: any[]) => void;
       }
-      gtag("js", new Date());
 
+      // Initialize dataLayer
+      (window as any).dataLayer = (window as any).dataLayer || [];
+
+      // Define gtag function
+      function gtag(...args: any[]) {
+        (window as any).dataLayer.push(arguments);
+      }
+
+      // Send pageview
+      gtag("js", new Date());
       gtag("config", "G-B57GR215GT");
     </script>
+
+    <!-- Preload critical assets -->
+    <link
+      rel="preload"
+      href="https://www.denttouch.com/wp-content/uploads/2020/02/logo-1.png"
+      as="image"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
-    <title>Best in FlowerMound</title>
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="paintless dent repair, PDR, hail damage repair, auto dent repair, Dallas, Fort Worth, DFW, auto body repair, car dent removal, hail damage"
+    />
+    <meta name="author" content="Dent Touch, LLC" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.denttouch.com/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Dent Touch" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.denttouch.com/" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.denttouch.com/" />
+
+    <!-- Sitemap -->
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
-  <body class="m-0 w-full h-full">
-    <div class="container mx-auto">
-      <slot />
-    </div>
+  <body class="min-h-screen flex flex-col">
+    <slot />
   </body>
 </html>

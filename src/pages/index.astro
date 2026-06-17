@@ -1,42 +1,271 @@
 ---
-import Button from "../components/Button.astro";
-import EntryCard from "../components/EntryCard.astro";
 import Layout from "../layouts/Layout.astro";
-import { supabase } from "../lib/supabase";
-import { slugify } from "../lib/utils";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import ProblemSection from "../components/ProblemSection.astro";
+import SolutionSection from "../components/SolutionSection.astro";
+import TrustSection from "../components/TrustSection.astro";
+import StepsSection from "../components/StepsSection.astro";
+import ExplanationSection from "../components/ExplanationSection.astro";
+import WarrantySection from "../components/WarrantySection.astro";
+import FinalCTA from "../components/FinalCTA.astro";
 
-const { data, error } = await supabase
-  .from("bif_entries")
-  .select("*")
-  .limit(10);
+// Header Props
+const headerProps = {
+  address: "13502 Floyd Cir., Suite 102, Dallas, TX 75243",
+  phone: "(469)-432-8072",
+  email: "denttouch@gmail.com",
+  hours: "Mon-Sat: 9:00 am – 5:00 pm"
+};
+
+// Hero Props
+const heroProps = {
+  headline: "Professional Auto Hail Repair",
+  subheadline: "$0 out of pocket & free pick up and delivery service in Dallas - Fort Worth and surrounding areas",
+  primaryCTA: { text: "Schedule An Appointment", link: "tel:(469)-432-8072" },
+  softCTA: { text: "Learn More", link: "#what-is-pdr" },
+  heroImage: "https://www.denttouch.com/wp-content/uploads/2020/04/img-car.png"
+};
+
+// Problem Section Props
+const problemProps = {
+  problemTitle: "Dealing with Hail Damage?",
+  problemDescription: "Hail damage can significantly impact your vehicle's appearance and value. Traditional repair methods can be costly and time-consuming, often requiring repainting that may not match the original finish."
+};
+
+// Solution Section Props
+const solutionProps = {
+  solutionTitle: "Paintless Dent Repair by Professional Service Experts",
+  benefits: [
+    { 
+      title: "What Kind of Damage Can Be Repaired?", 
+      text: "Paintless Dent Repair can remove a variety of dents, dings, and body creases.", 
+      icon: "https://www.denttouch.com/wp-content/uploads/2017/03/service-1-bg-390x390.png" 
+    },
+    { 
+      title: "How Long Does PDR Take?", 
+      text: "Standard paintless dent repairs are very time efficient and, in most cases, can be completed within a few days.", 
+      icon: "https://www.denttouch.com/wp-content/uploads/2017/03/service-3-bg-390x390.jpg" 
+    },
+    { 
+      title: "Why Choose Dent Touch?", 
+      text: "When you choose paintless dent repair from Dent Touch, you know you are partnering with a trusted source for PDR.", 
+      icon: "https://www.denttouch.com/wp-content/uploads/2017/03/service-5-bg-390x390.jpg" 
+    }
+  ]
+};
+
+// Trust Section Props
+const trustProps = {
+  empathyStatement: "All technicians are I-CAR certified and we are proud to offer the Dent Touch Limited Lifetime warranty.",
+  testimonials: [
+    { 
+      name: "Scott R.", 
+      quote: "I had significant hail damage to my Ford F-150 due to hail and used Dent Touch for all my repairs. I must say the work on my truck was immaculate and timely. Living in North Texas, there will be more storms and I will be returning to Dent Touch on those occasions.", 
+      image: "" 
+    },
+    { 
+      name: "Bobby M.", 
+      quote: "Edan at Dent Touch worked on my black Jeep after a big hail storm. The Jeep was damaged on both the hood and doors. After two days, the vehicle was returned to me looking brand new. I highly recommend Edan and Dent Touch for all your paintless dent repair needs.", 
+      image: "" 
+    }
+  ],
+  trustBadges: [
+    { 
+      name: "BBB Accredited Business", 
+      image: "https://seal-dallas.bbb.org/logo/ruhzbum/dent-touch-91038451.png" 
+    }
+  ]
+};
+
+// Steps Section Props
+const stepsProps = {
+  title: "How It Works",
+  steps: [
+    { 
+      title: "Assess the Damage", 
+      description: "Our technicians carefully evaluate the extent of the damage to your vehicle.", 
+      image: "https://www.denttouch.com/wp-content/uploads/2020/04/1.jpg" 
+    },
+    { 
+      title: "Gain Entry to the Dent", 
+      description: "We access the dent from behind the damaged panel without affecting the paint.", 
+      image: "https://www.denttouch.com/wp-content/uploads/2020/04/2-1.jpg" 
+    },
+    { 
+      title: "Slowly Push the Dent from Behind", 
+      description: "Using specialized tools, we gently massage the dent back to its original shape.", 
+      image: "https://www.denttouch.com/wp-content/uploads/2020/04/3.jpg" 
+    },
+    { 
+      title: "Pick Up Your Car", 
+      description: "Your vehicle is restored to its pre-damage condition, ready for pickup or delivery.", 
+      image: "https://www.denttouch.com/wp-content/uploads/2020/02/4.jpg" 
+    }
+  ]
+};
+
+// Explanation Section Props
+const explanationProps = {
+  offerDescription: "PDR is a repair method that restores a vehicle's body to factory-like condition at a fraction of the cost.",
+  faqs: [
+    { 
+      question: "What Kind of Damage Can Be Repaired Using PDR?", 
+      answer: "Paintless Dent Repair can remove a variety of dents, dings, and body creases." 
+    },
+    { 
+      question: "How Long Does PDR Take?", 
+      answer: "Standard paintless dent repairs are very time efficient and, in most cases, can be completed within a few days." 
+    },
+    { 
+      question: "Why Choose Dent Touch?", 
+      answer: "When you choose paintless dent repair from Dent Touch, you know you are partnering with a trusted source for PDR with over 10 years of experience." 
+    }
+  ]
+};
+
+// Warranty Section Props
+const warrantyProps = {
+  title: "Limited Lifetime",
+  subtitle: "Warranty",
+  description: "Dent Touch warrants that the paintless dent repair (PDR) process will last for as long as you own your vehicle.",
+  buttonText: "Learn more",
+  buttonLink: "/our-warranty",
+  image: "https://www.denttouch.com/wp-content/uploads/2020/02/warranty.png"
+};
+
+// Final CTA Props
+const finalCTAProps = {
+  title: "Schedule Your Appointment Today",
+  subtitle: "$0 out of pocket & FREE pick up and delivery service",
+  ctaText: "Call: (469)-432-8072",
+  ctaLink: "tel:(469)-432-8072",
+  image: "https://www.denttouch.com/wp-content/uploads/2020/04/img-car.png"
+};
+
+// Footer Props
+const footerProps = {
+  companyName: "Dent Touch, LLC",
+  address: "13502 Floyd Cir., Suite 102 Dallas, Texas 75243",
+  hours: "Monday-Saturday 9:00AM – 5:00PM",
+  phone: "(469)-432-8072",
+  links: [
+    { text: "About Us", url: "/about-us" },
+    { text: "What is PDR?", url: "/what-is-pdr" },
+    { text: "Specials", url: "/specials" },
+    { text: "Gallery", url: "/our-work" },
+    { text: "Testimonials", url: "/testimonial" },
+    { text: "Warranty", url: "/our-warranty" },
+    { text: "Contact Us", url: "/contact" }
+  ]
+};
 ---
 
 <Layout>
-  <main class="py-lg max-w-5xl mx-auto">
-    <h1 class="text-secondary font-heading text-4xl mb-lg">
-      Best in Flower Mound
-    </h1>
-    {
-      error && (
-        <p class="text-wildflower-500 mb-md">
-          Error loading entries: {error.message}
-        </p>
-      )
-    }
-    <div class="grid gap-6 md:grid-cols-2">
-      {
-        data?.map((item) => (
-          <EntryCard
-            name={item.name}
-            description={item.description}
-            address={item.address}
-          />
-        ))
-      }
+  <Header {...headerProps} />
+  
+  <main>
+    <Hero {...heroProps} />
+    
+    <WarrantySection {...warrantyProps} />
+    
+    <div id="what-is-pdr">
+      <ExplanationSection {...explanationProps} />
     </div>
-
-    <div class="mt-lg text-center">
-      <Button href="/add-entry">Add New Entry</Button>
+    
+    <SolutionSection {...solutionProps} />
+    
+    <StepsSection {...stepsProps} />
+    
+    <div class="py-16 bg-white">
+      <div class="container mx-auto px-4 md:px-8">
+        <h2 class="text-2xl md:text-3xl font-bold mb-12 text-center font-heading text-dark">Why Choose Dent Touch?</h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-light p-6 rounded-lg shadow-card text-center">
+            <div class="text-secondary mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 font-heading text-dark">Estimates</h3>
+            <p class="text-dark/80">We will give you an accurate and fair service estimate.</p>
+          </div>
+          
+          <div class="bg-light p-6 rounded-lg shadow-card text-center">
+            <div class="text-secondary mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 font-heading text-dark">Experienced</h3>
+            <p class="text-dark/80">With over 10 years experience, we guarantee your satisfaction.</p>
+          </div>
+          
+          <div class="bg-light p-6 rounded-lg shadow-card text-center">
+            <div class="text-secondary mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3 font-heading text-dark">Warranty</h3>
+            <p class="text-dark/80">We are proud to offer the Dent Touch Limited Lifetime warranty.</p>
+          </div>
+        </div>
+      </div>
     </div>
+    
+    <TrustSection {...trustProps} />
+    
+    <FinalCTA {...finalCTAProps} />
   </main>
+  
+  <footer class="bg-primary text-white py-12">
+    <div class="container mx-auto px-4 md:px-8">
+      <div class="grid md:grid-cols-2 gap-8 mb-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4 font-heading">{footerProps.companyName}</h3>
+          <p class="mb-2">
+            <a href="https://goo.gl/maps/npkD9wydbMSN3pNo9" class="text-white/90 hover:text-white">
+              {footerProps.address}
+            </a>
+          </p>
+          <p class="mb-2 text-white/90">{footerProps.hours}</p>
+          <p>
+            <a href={`tel:${footerProps.phone}`} class="text-white/90 hover:text-white">
+              {footerProps.phone}
+            </a>
+          </p>
+          
+          <div class="mt-6">
+            <a href="https://www.bbb.org/us/tx/dallas/profile/hail-repair/dent-touch-0875-91038451#bbbseal" target="_blank" rel="noopener noreferrer">
+              <img 
+                src="https://seal-dallas.bbb.org/logo/ruhzbum/dent-touch-91038451.png" 
+                alt="Dent Touch LLC, Hail Repair, Dallas, TX" 
+                class="h-16"
+                loading="lazy"
+              />
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold mb-4 font-heading">Quick Links</h3>
+          <ul class="grid grid-cols-2 gap-2">
+            {footerProps.links.map((link) => (
+              <li>
+                <a href={link.url} class="text-white/90 hover:text-white">
+                  {link.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/20 pt-6 text-center text-white/70 text-sm">
+        <p>Dent Touch, LLC. © {new Date().getFullYear()} All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
 </Layout>
