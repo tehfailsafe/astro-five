@@ -7,6 +7,5 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()]
   },
-  site: 'https://flowermound.thebestnear.me/',
   integrations: [sitemap()]
 });

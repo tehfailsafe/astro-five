@@ -1,0 +1,62 @@
+---
+import { supabase } from "../../lib/supabase";
+import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+
+export async function getStaticPaths() {
+  // First get all unique categories
+  const { data: categories, error } = await supabase
+    .from("ts_categories")
+    .select("*");
+
+  if (error) {
+    console.error("Error fetching categories:", error);
+    return [];
+  }
+
+  // Return a path for each category
+  return categories.map((category) => ({
+    params: { category: category.name },
+  }));
+}
+
+const { category } = Astro.params;
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/images/*.{jpeg,jpg,png,gif}"
+);
+
+console.log("images: ", images);
+
+// // Now fetch all entries for this specific category
+const { data: categoryEntries } = await supabase
+  .from("ts_entries")
+  .select("*")
+  .eq("category", category);
+---
+
+<Layout>
+  <h1>Category: {category}</h1>
+
+  {
+    categoryEntries && categoryEntries.length > 0 ? (
+      <div>
+        <ul>
+          {categoryEntries.map((entry) => (
+            <li>
+              <Image
+                class="w-[800px] h-[400px] object-cover"
+                src={`/src/assets/images/${category}.png`}
+                alt={entry.title}
+                width={800}
+                height={400}
+              />
+              <a href={`/${category}/${entry.slug}`}>{entry.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <p>No articles found in this category.</p>
+    )
+  }
+</Layout>

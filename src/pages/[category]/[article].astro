@@ -1,0 +1,23 @@
+---
+import { supabase } from "../../lib/supabase";
+import Layout from "../../layouts/Layout.astro";
+import { marked } from "marked";
+
+export async function getStaticPaths() {
+  const { data: entries } = await supabase.from("ts_entries").select("*");
+
+  return entries?.map((entry) => ({
+    params: { category: entry.category, article: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const content = marked.parse(entry.md_content);
+---
+
+<Layout>
+  <div class="prose container mx-auto">
+    <Fragment set:html={content} />
+  </div>
+</Layout>
